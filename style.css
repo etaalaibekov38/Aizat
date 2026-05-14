@@ -1,0 +1,486 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fad0c4 100%);
+    min-height: 100vh;
+    color: #2d3436;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Анимация для фона */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body {
+    background-size: 300% 300%;
+    animation: gradientBG 15s ease infinite;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+}
+
+/* Шапка сайта */
+.header {
+    text-align: center;
+    padding: 50px 0;
+    animation: fadeInDown 1.5s ease;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header h1 {
+    font-size: 4em;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    color: #2d3436;
+}
+
+.header h1 span {
+    background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 1.2em;
+}
+
+.header p {
+    font-size: 1.5em;
+    opacity: 0.8;
+    font-style: italic;
+    color: #636e72;
+}
+
+/* Карточка с информацией */
+.info-card {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    margin: 30px 0;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255,255,255,0.4);
+    animation: slideInLeft 1.5s ease;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.info-card h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.info-card p {
+    font-size: 1.2em;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: #2d3436;
+}
+
+/* Сетка с характеристиками */
+.traits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin: 40px 0;
+    animation: fadeInUp 1.5s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.trait-card {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(5px);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.5);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.trait-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.trait-icon {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+    display: block;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.trait-card h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: #2d3436;
+}
+
+.trait-card p {
+    font-size: 1em;
+    opacity: 0.8;
+    color: #636e72;
+}
+
+/* Секция с именем в разных языках */
+.languages {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(5px);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 40px 0;
+    animation: slideInRight 1.5s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.languages h2 {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 30px;
+    background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.lang-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.lang-item {
+    text-align: center;
+    padding: 15px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 10px;
+    font-size: 1.2em;
+    transition: all 0.3s ease;
+    color: #2d3436;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.lang-item:hover {
+    transform: scale(1.05) rotate(2deg);
+    background: rgba(255,255,255,0.6);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.lang-item span {
+    display: block;
+    font-size: 1.5em;
+    font-weight: bold;
+    background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-top: 5px;
+}
+
+/* Секция со стихами */
+.poetry-section {
+    margin: 40px 0;
+    animation: fadeIn 2s ease;
+}
+
+.poetry-section h2 {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 30px;
+    background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.poetry-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.poem-card {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(5px);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.5);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.poem-card:hover {
+    transform: translateY(-5px);
+}
+
+.poem-text {
+    font-size: 1.3em;
+    line-height: 1.8;
+    color: #2d3436;
+    font-style: italic;
+}
+
+/* Кнопка пожеланий */
+.wish-section {
+    text-align: center;
+    margin: 50px 0;
+    animation: bounceIn 2s ease;
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.wish-btn {
+    background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.3em;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.wish-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(240, 147, 251, 0.6);
+}
+
+.wish-btn:active {
+    transform: scale(0.95);
+}
+
+.wish-display {
+    margin-top: 30px;
+    padding: 30px;
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(5px);
+    border-radius: 20px;
+    font-size: 1.3em;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.5s ease;
+    border: 1px solid rgba(255,255,255,0.5);
+    color: #2d3436;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* Галерея символов */
+.symbols-gallery {
+    margin: 40px 0;
+    animation: fadeIn 2s ease;
+}
+
+.symbols-gallery h2 {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 30px;
+    background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.symbols-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 20px;
+}
+
+.symbol-item {
+    text-align: center;
+    padding: 20px;
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(5px);
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.symbol-item:hover {
+    transform: rotate(360deg) scale(1.1);
+    background: rgba(255,255,255,0.6);
+}
+
+.symbol {
+    font-size: 3em;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.symbol-item p {
+    font-size: 1.1em;
+    color: #2d3436;
+}
+
+/* Подвал */
+.footer {
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+    border-top: 2px solid rgba(255,255,255,0.3);
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.footer p {
+    font-size: 1.1em;
+    opacity: 0.9;
+    color: #2d3436;
+}
+
+.highlight {
+    background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+}
+
+/* Луна и звезды фон */
+.moon {
+    position: fixed;
+    top: 50px;
+    right: 50px;
+    font-size: 5em;
+    opacity: 0.2;
+    animation: glow 4s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes glow {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(1.1); }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2.5em;
+    }
+    
+    .info-card h2 {
+        font-size: 2em;
+    }
+    
+    .info-card {
+        padding: 25px;
+    }
+    
+    .traits-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .wish-btn {
+        padding: 12px 25px;
+        font-size: 1.1em;
+    }
+    
+    .wish-display {
+        font-size: 1.1em;
+        padding: 20px;
+    }
+    
+    .poetry-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 2em;
+    }
+    
+    .header p {
+        font-size: 1.2em;
+    }
+    
+    .lang-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .symbols-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
